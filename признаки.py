@@ -32,11 +32,11 @@ _MATRIX_NAMES = {
 def _clean(sequence: str) -> str:
     compact = "".join(sequence.split())
     if not compact or not compact.isascii():
-        raise ValueError("Expected a nonempty sequence of standard amino acids")
+        raise ValueError("Ожидается непустая последовательность стандартных аминокислот")
     compact = compact.upper()
     invalid = sorted(set(compact).difference(AMINO_ACIDS))
     if invalid:
-        raise ValueError(f"Nonstandard amino acid codes: {' '.join(invalid)}")
+        raise ValueError(f"Недопустимые коды аминокислот: {' '.join(invalid)}")
     return compact
 
 
@@ -63,9 +63,9 @@ def _squared_distances(matrix: str) -> dict[str, float]:
 def qso(sequence: str, *, maxlag: int = 30, weight: float = 0.1) -> dict[str, float]:
     sequence = _clean(sequence)
     if type(maxlag) is not int or maxlag < 1:
-        raise ValueError("maxlag must be a positive integer")
+        raise ValueError("maxlag должен быть положительным целым числом")
     if not math.isfinite(weight) or weight < 0:
-        raise ValueError("weight must be finite and nonnegative")
+        raise ValueError("weight должен быть конечным неотрицательным числом")
     composition = aac(sequence)
     result = {}
 

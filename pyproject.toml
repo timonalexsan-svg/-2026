@@ -5,9 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "protein-descriptors-example"
 version = "1.0.0"
-description = "AAC, DPC, QSO and CTD descriptors for protein sequences"
+description = "Расчёт признаков AAC, DPC, QSO, CTDC и CTDT для белковых последовательностей"
 requires-python = ">=3.10"
 dependencies = ["propy3==2.0.1"]
 
+[project.urls]
+Bastion6 = "https://doi.org/10.1093/bioinformatics/bty155"
+propy3 = "https://github.com/MartinThoma/propy3"
+
 [tool.setuptools]
-py-modules = ["protein_features"]
+py-modules = ["признаки"]
